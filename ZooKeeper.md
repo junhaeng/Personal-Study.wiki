@@ -20,3 +20,5 @@ https://www.joinc.co.kr/w/man/12/zookeeper/tutorial
 
 리더 산출 알고리즘
 http://web.cs.iastate.edu/~cs554/NOTES/Ch6-Election.pdf
+
+* 비어있지 않은 노드는 삭제할 수 없다.
