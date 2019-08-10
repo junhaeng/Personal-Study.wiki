@@ -21,6 +21,9 @@ parent상속에 대한 링크: https://howtodoinjava.com/maven/maven-parent-chil
 * 로그백 설정 파일의 경우 default path가 classpath:logback.xml 이다. 이를 변경하는 방법은 시스템 프로퍼티로 지정해주는 방법 밖에없다.
   -> spring boot에서 application.yml로 로그백 설정을 할 수 있다. 단 롤링 사이즈가 10MB이고 롤링 파일 명청의 규칙 같은 것을 설정하기가 어렵다.
 * 기본적인 프로파일에서 다양한 커스텀 설정이 가능 할 수 있다.
+@PropertySource의 단점들
+https://kingbbode.tistory.com/39
+-> 일단 일반적은 suffix 방식의 액티브프로파일별 파일 분리로 설정한다 (해당 설정파일에서 디테일한 로그백 설정까지 추가해 나가는 방식으로한다.)
 
 https://stackoverflow.com/questions/35651241/configure-logback-using-several-profiles
 스프링프로파일 구현체를 한번 보자.
