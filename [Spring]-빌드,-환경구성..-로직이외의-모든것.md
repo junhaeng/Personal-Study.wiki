@@ -26,12 +26,10 @@ https://kingbbode.tistory.com/39
 -> 일단 일반적은 suffix 방식의 액티브프로파일별 파일 분리로 설정한다 (해당 설정파일에서 디테일한 로그백 설정까지 추가해 나가는 방식으로한다.)
 
 프로파일 파일 내에서
-spring.profiles.active=@activatedProperties@
-logging.config=logback-spring-@activatedProperties@.xml
-이렇게 할경우 로그 설정이 먼저진행되어 해당 파일위치를 인지못한다.
-아래와 같이 구현 (프로파일내의 프로퍼티 이용 - 메이븐 필터링과 혼용)
-spring.profiles.active=@activatedProperties@
-~~logging.config=logback-spring-${env}.xml~~ 동작 실패
+spring.profiles.active=@env@
+logging.config=logback-spring-@env@.xml
+스프링기능을 이용한 로그및 프로파일 분리
+
 
 
 https://stackoverflow.com/questions/35651241/configure-logback-using-several-profiles
