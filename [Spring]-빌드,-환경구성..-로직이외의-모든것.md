@@ -25,6 +25,15 @@ parent상속에 대한 링크: https://howtodoinjava.com/maven/maven-parent-chil
 https://kingbbode.tistory.com/39
 -> 일단 일반적은 suffix 방식의 액티브프로파일별 파일 분리로 설정한다 (해당 설정파일에서 디테일한 로그백 설정까지 추가해 나가는 방식으로한다.)
 
+프로파일 파일 내에서
+spring.profiles.active=@activatedProperties@
+logging.config=logback-spring-@activatedProperties@.xml
+이렇게 할경우 로그 설정이 먼저진행되어 해당 파일위치를 인지못한다.
+아래와 같이 구현 (프로파일내의 프로퍼티 이용 - 메이븐 필터링과 혼용)
+spring.profiles.active=@activatedProperties@
+~~logging.config=logback-spring-${env}.xml~~ 동작 실패
+
+
 https://stackoverflow.com/questions/35651241/configure-logback-using-several-profiles
 스프링프로파일 구현체를 한번 보자.
 additional-spring-configuration-metadata.json 여기에 보면 spring profile 구성시 사용되는 플래그 값들이 나온다.
